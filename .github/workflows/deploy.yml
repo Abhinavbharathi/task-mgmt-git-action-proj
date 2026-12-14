@@ -1,0 +1,53 @@
+
+name: Angular CI/CD Pipeline
+
+# When should the workflow execute?
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# Permissions for GitHub Actions
+permissions:
+  contents: read
+
+jobs:
+
+  # Job 1: Build Angular Application
+  build:
+
+    name: Build Angular App
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download repository code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Step 3: Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 4: Build Angular Application
+      - name: Build Angular App
+        run: npm run build
+
+      # Step 5: Upload build output
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: angular-build
+          path: dist/task-mgmt-git-action-proj/browser/
