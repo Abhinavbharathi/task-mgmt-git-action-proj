@@ -1,5 +1,4 @@
 {
-  "framework": "container",
   "services": {
     "frontend": {
       "runtime": "container",
