@@ -1,3 +1,29 @@
 {
-  "framework": "container"
+  "framework": "container",
+  "services": {
+    "frontend": {
+      "runtime": "container",
+      "root": "./",
+      "entrypoint": "Dockerfile.vercel"
+    },
+    "backend": {
+      "runtime": "container",
+      "root": "backend/",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
 }
